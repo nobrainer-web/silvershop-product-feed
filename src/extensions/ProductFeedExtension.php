@@ -121,7 +121,11 @@ class ProductFeedExtension extends DataExtension
 
         $inheritedValue = $default;
         while ($parent && $parent->exists()) {
-            $inheritedValue = $parent->{$field}();
+
+            if(method_exists($parent, $field)) {
+                $inheritedValue = $parent->{$field}();
+            }
+
             if ($inheritedValue->exists()) {
                 break;
             }
@@ -142,7 +146,9 @@ class ProductFeedExtension extends DataExtension
 
         $inheritedValue = $default;
         while ($parent && $parent->exists()) {
-            $inheritedValue = $parent->{$field};
+            if(method_exists($parent, $field)) {
+                $inheritedValue = $parent->{$field};
+            }
             if ($inheritedValue) {
                 break;
             }
