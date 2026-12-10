@@ -1,2 +1,10 @@
-
-\.idea/
+.idea/
+/vendor/
+/composer.lock
+/public/
+/resources/
+/silverstripe-cache/
+/.env
+/.phpunit.cache/
+/.phpunit.result.cache
+/assets/

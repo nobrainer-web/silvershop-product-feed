@@ -5,6 +5,8 @@ SilverShop\Page\Product:
   extensions:
     - Meldgaard\ProductFeed\ProductFeedExtension
 
-SilverShop\Page\ProductVariation:
+# Was 'SilverShop\Page\ProductVariation' (a class that does not exist), so before the SS6 port
+# variations never had EAN / RemoveFromProductFeed.
+SilverShop\Model\Variation\Variation:
   extensions:
     - Meldgaard\ProductFeed\ProductFeedProductVariationExtension

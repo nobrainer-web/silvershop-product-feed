@@ -1,0 +1,124 @@
+SilverStripe\SiteConfig\SiteConfig:
+  config:
+    Title: 'Test Shop'
+    Tagline: 'Floors & more'
+
+Meldgaard\ProductFeed\ProductFeedCategory:
+  floor:
+    GoogleID: 2826
+    Title: 'Hardware > Flooring'
+  rug:
+    GoogleID: 598
+    Title: 'Home & Garden > Decor > Rugs'
+  pricerunner:
+    GoogleID: 1
+    Title: 'Gulve'
+
+SilverShop\Model\Variation\AttributeType:
+  size:
+    Name: 'Size'
+    Label: 'Str.'
+
+SilverShop\Model\Variation\AttributeValue:
+  small:
+    Value: 'Small'
+    Type: =>SilverShop\Model\Variation\AttributeType.size
+  large:
+    Value: 'Large'
+    Type: =>SilverShop\Model\Variation\AttributeType.size
+  xl:
+    Value: 'XL'
+    Type: =>SilverShop\Model\Variation\AttributeType.size
+
+SilverStripe\CMS\Model\SiteTree:
+  shop:
+    Title: 'Shop'
+    URLSegment: 'shop'
+
+SilverShop\Page\ProductCategory:
+  floors:
+    Title: 'Floors'
+    URLSegment: 'floors'
+    Parent: =>SilverStripe\CMS\Model\SiteTree.shop
+    Brand: 'CatBrand'
+    GoogleProductCategory: =>Meldgaard\ProductFeed\ProductFeedCategory.floor
+    PricerunnerProductCategory: =>Meldgaard\ProductFeed\ProductFeedCategory.pricerunner
+    PricerunnerDeliveryTime: '2-3 dage'
+  parquet:
+    Title: 'Parquet'
+    URLSegment: 'parquet'
+    Parent: =>SilverShop\Page\ProductCategory.floors
+  rugs:
+    Title: 'Rugs'
+    URLSegment: 'rugs'
+    Parent: =>SilverStripe\CMS\Model\SiteTree.shop
+
+SilverShop\Page\Product:
+  simple:
+    Title: 'Oak Plank'
+    URLSegment: 'oak-plank'
+    Parent: =>SilverShop\Page\ProductCategory.parquet
+    ProductCategories: =>SilverShop\Page\ProductCategory.rugs
+    BasePrice: 100
+    InternalItemID: 'OAK-1'
+    EAN: '5700000000001'
+    Content: '<p>Solid oak &amp; <strong>very</strong> nice "planks".</p>'
+  own:
+    Title: 'Rug Own'
+    URLSegment: 'rug-own'
+    Parent: =>SilverShop\Page\ProductCategory.rugs
+    Brand: 'OwnBrand'
+    GoogleProductCategory: =>Meldgaard\ProductFeed\ProductFeedCategory.rug
+    GoogleCondition: 'used'
+    BasePrice: 200
+    InternalItemID: 'RUG-OOS'
+  varied:
+    Title: 'Mona Lisa'
+    URLSegment: 'mona-lisa'
+    Parent: =>SilverShop\Page\ProductCategory.parquet
+    BasePrice: 1000
+    InternalItemID: 'ML'
+    Content: '<p>A rug.</p>'
+  removed:
+    Title: 'Gone'
+    URLSegment: 'gone'
+    Parent: =>SilverShop\Page\ProductCategory.rugs
+    BasePrice: 10
+    InternalItemID: 'GONE'
+    RemoveFromProductFeed: 1
+  hookout:
+    Title: 'Hook Out'
+    URLSegment: 'hook-out'
+    Parent: =>SilverShop\Page\ProductCategory.rugs
+    BasePrice: 10
+    InternalItemID: 'HOOK-OUT'
+
+Meldgaard\ProductFeed\Tests\Stub\ExcludedProduct:
+  sample:
+    Title: 'Sample'
+    URLSegment: 'sample'
+    Parent: =>SilverShop\Page\ProductCategory.rugs
+    BasePrice: 0
+    InternalItemID: 'SAMPLE'
+
+SilverShop\Model\Variation\Variation:
+  small:
+    Product: =>SilverShop\Page\Product.varied
+    InternalItemID: 'ML-S'
+    Price: 500
+    EAN: '111'
+    Sort: 1
+    AttributeValues: =>SilverShop\Model\Variation\AttributeValue.small
+  large:
+    Product: =>SilverShop\Page\Product.varied
+    InternalItemID: 'ML-L-OOS'
+    Price: 0
+    Sort: 2
+    AttributeValues: =>SilverShop\Model\Variation\AttributeValue.large
+  hidden:
+    Product: =>SilverShop\Page\Product.varied
+    InternalItemID: 'ML-X'
+    Price: 700
+    Sort: 3
+    RemoveFromProductFeed: 1
+    AttributeValues: =>SilverShop\Model\Variation\AttributeValue.xl

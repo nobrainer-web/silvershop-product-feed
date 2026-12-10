@@ -4,49 +4,39 @@
         <title>$SiteConfig.Title</title>
         <link>$BaseHref</link>
         <description>$SiteConfig.Tagline</description>
-		<% loop $Items %>
-			<% if $Variations %>
-				<% loop $Variations %>
-                    <item>
-                        <title>$Up.Title - $Title</title>
-                        <g:title>$Up.Title - $Title</g:title>
-	                    <g:product_type><![CDATA[$Up.NestedTitle(2, ' > ')]]></g:product_type>
-	                    <description>$Up.Content.Summary</description>
-                        <g:description>$Up.Content.Summary</g:description>
-                        <g:id>$InternalItemID</g:id>
-                        <link>$Up.AbsoluteLink</link>
-                        <g:link>$Up.AbsoluteLink</g:link>
-                        <g:image_link>{$Up.Image.AbsoluteLink}</g:image_link>
-                        <g:price>$Price</g:price>
-                        <g:condition>$Up.GoogleCondition</g:condition>
-	                    <g:gtin>$EAN</g:gtin>
-	                    <% if $hasAvailableStock %><g:availability>In Stock</g:availability><% end_if %>
-	                    <% if not $hasAvailableStock %><g:availability>Out of Stock</g:availability><% end_if %>
-	                    <% if $Up.Brand %><g:brand>$Up.Brand</g:brand><% end_if %>
-						<% if $Up.GoogleProductCategory.exists %><g:google_product_category>$Up.GoogleProductCategory.GoogleID</g:google_product_category><% end_if %>
-                    </item>
-				<% end_loop %>
-			<% else %>
-                <item>
-                    <title>$Title</title>
-                    <g:title>$Title</g:title>
-	                <g:product_type><![CDATA[$NestedTitle(2, ' > ')]]></g:product_type>
-	                <description>$Content.Summary</description>
-                    <g:description>$Content.Summary</g:description>
-                    <g:id>$InternalItemID</g:id>
-                    <link>$AbsoluteLink</link>
-                    <g:link>$AbsoluteLink</g:link>
-					<g:image_link>{$Image.AbsoluteLink}</g:image_link>
-                    <g:price>$Price</g:price>
-                    <g:condition>$GoogleCondition</g:condition>
-                    <g:gtin>$EAN</g:gtin>
-	                <% if $hasAvailableStock %><g:availability>In Stock</g:availability><% end_if %>
-	                <% if not $hasAvailableStock %><g:availability>Out of Stock</g:availability><% end_if %>
-	                <% if $Brand %><g:brand>$Brand</g:brand><% end_if %>
-					<% if $GoogleProductCategory.exists %><g:google_product_category>$GoogleProductCategory.GoogleID</g:google_product_category><% end_if %>
-                </item>
-			<% end_if %>
-		<% end_loop %>
-
+        <% loop $FeedItems %>
+        <item>
+            <title>$Title</title>
+            <g:title>$Title</g:title>
+            <description>$Description</description>
+            <g:description>$Description</g:description>
+            <g:id>$ID</g:id>
+            <link>$Link</link>
+            <g:link>$Link</g:link>
+            <g:image_link>$ImageLink</g:image_link>
+            <g:price>$Price</g:price>
+            <g:condition>$Condition</g:condition>
+            <g:gtin>$GTIN</g:gtin>
+            <g:availability>$Availability</g:availability>
+            <% if $Brand %><g:brand>$Brand</g:brand><% end_if %>
+            <% if $GoogleProductCategory %><g:google_product_category>$GoogleProductCategory</g:google_product_category><% end_if %>
+            <% if $ItemGroupID %><g:item_group_id>$ItemGroupID</g:item_group_id><% end_if %>
+            <% if $MPN %><g:mpn>$MPN</g:mpn><% end_if %>
+            <% if $SalePrice %><g:sale_price>$SalePrice</g:sale_price><% end_if %>
+            <% if $ProductType %><g:product_type>$ProductType</g:product_type><% end_if %>
+            <% if $CustomLabel0 %><g:custom_label_0>$CustomLabel0</g:custom_label_0><% end_if %>
+            <% if $CustomLabel1 %><g:custom_label_1>$CustomLabel1</g:custom_label_1><% end_if %>
+            <% loop $AdditionalImageLinks %><g:additional_image_link>$Link</g:additional_image_link><% end_loop %>
+            <% loop $Shipping %>
+            <g:shipping>
+                <% if $Country %><g:country>$Country</g:country><% end_if %>
+                <% if $Region %><g:region>$Region</g:region><% end_if %>
+                <% if $Service %><g:service>$Service</g:service><% end_if %>
+                <% if $Price %><g:price>$Price</g:price><% end_if %>
+            </g:shipping>
+            <% end_loop %>
+            <% loop $Extra %><$Tag>$Value</$Tag><% end_loop %>
+        </item>
+        <% end_loop %>
     </channel>
 </rss>
