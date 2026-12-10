@@ -8,3 +8,4 @@
 /.phpunit.cache/
 /.phpunit.result.cache
 /assets/
+/testapp/

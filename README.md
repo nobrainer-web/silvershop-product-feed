@@ -201,5 +201,6 @@ vendor/bin/phpunit          # phpunit.xml.dist sets DB=SQLITE
 ```
 
 `tests/legacy/` holds the ss4 templates. The tests render them against the same data and check that the
-default output has not changed (whitespace aside). `tests/app/Page.php` is a stub `Page` for the tests, because
-SilverShop's Product extends Page.
+default output has not changed (whitespace aside). `tests/bootstrap.php` copies a stub `Page` (SilverShop's Product extends Page) from `tests/app/` to the
+git-ignored `testapp/` folder. `tests/app/` is excluded from the class manifest, so the stub never clashes with
+a site's own `Page` when a site runs its test suite.

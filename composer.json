@@ -2,11 +2,23 @@
     "name": "meldgaard/silvershop-product-feed",
     "description": "Google Shopping and Pricerunner product feeds for SilverShop",
     "type": "silverstripe-vendormodule",
-    "keywords": ["silverstripe", "silvershop", "google", "shopping", "merchant", "pricerunner", "feed"],
+    "keywords": [
+        "silverstripe",
+        "silvershop",
+        "google",
+        "shopping",
+        "merchant",
+        "pricerunner",
+        "feed"
+    ],
     "license": "BSD-2-Clause",
     "authors": [
-        {"name": "Carsten Meldgaard"},
-        {"name": "Nobrainer Web"}
+        {
+            "name": "Carsten Meldgaard"
+        },
+        {
+            "name": "Nobrainer Web"
+        }
     ],
     "require": {
         "php": "^8.3",
